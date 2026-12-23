@@ -4,7 +4,7 @@
 
 一款为 Android TV 打造的 Emby 客户端，为遥控器而设计，而不是触摸屏。
 
-**最新版本 0.6.36**，发布于 2026-12-05。需要 Android 7.0
+**最新版本 0.6.39**，发布于 2026-12-23。需要 Android 7.0
 或更高版本（API 24）。
 
 ## 截图
@@ -30,7 +30,7 @@
 
 | 下载 | 适合 | 大小 |
 | --- | --- | --- |
-| [universal](https://github.com/liveinaus/bemplayer/releases/download/v0.6.36/bemplayer-0.6.36-universal.apk) | 适用于所有 Android TV 设备 | 25.5 MB |
+| [universal](https://github.com/liveinaus/bemplayer/releases/download/v0.6.39/bemplayer-0.6.39-universal.apk) | 适用于所有 Android TV 设备 | 25.7 MB |
 
 下载 `universal` 即可，所有设备都能用。如果打开 Bemplayer 后显示「此电视的 WebView 太旧」，那个界面会说明
 可以怎么做；使用 Google WebView 的电视可以在界面上直接下载并安装新版。新的 WebView 是电视上所有应用共用的
@@ -47,7 +47,7 @@ Android TV 默认不允许安装来自文件的应用。第一次安装时会弹
 
 ```bash
 adb connect <电视的IP>:5555
-adb install -r bemplayer-0.6.36-universal.apk
+adb install -r bemplayer-0.6.39-universal.apk
 ```
 
 然后在 Android TV 主界面打开 Bemplayer，填入你的 Emby 服务器地址，例如
@@ -78,33 +78,32 @@ Bemplayer 会自行检查新版本，不用电脑也能安装。进入设置，�
 
 ## 这个版本有什么
 
-### 新增 / Added
+### 改进 / Improved
 
-- Siri 语音控制：用 HomePod 上的 Siri 控制播放，不用拿遥控器。在「设置 › 语音」里打开后，按列表在 iPhone 的“快捷指令”里新建快捷指令（可用手机扫码复制地址），比如说“嘿 Siri，电视下一集”。万能快捷指令“播放器”可以听整句话：下一集、上一集、快进三十秒、快退两分半、跳到二十分钟、从头开始、暂停、继续、跳过片头、中文字幕、关字幕、换音轨、切换到粤语、第五集、第二季第三集、继续看某部剧、播放某部电影。片名按读音匹配，Siri 写错了字也能找到；不确定是哪一部时会列出来，说“第二个”即可。屏幕上方会显示听到了什么。只在应用打开、语音控制开启时有效，以 bemplayer.local 出现在家庭网络上，IP 地址变了也不用改快捷指令；每个请求都要带密钥，只接受播放命令，不会发回任何信息。 / Siri voice control: control playback with Siri on a HomePod instead of the remote. Turn it on under Settings › Voice, then make the listed shortcuts in the Shortcuts app on an iPhone (the addresses can be copied there from a QR code), and say, for example, "Hey Siri, TV next". The general shortcut takes a whole phrase: next or previous episode, skip forward 30 seconds, rewind 2 minutes, go to 20 minutes, start over, pause, resume, skip intro, Chinese or English subtitles, subtitles off, change audio, switch to Cantonese, episode 5, season 2 episode 3, continue watching a show, play a film. Titles are matched by how they sound, so a name Siri spelt wrong is still found; when it is not clear which one was meant, a numbered list appears and "the second one" picks. What was heard is shown at the top of the screen. It works while the app is open and voice control is on, appears on the home network as bemplayer.local so the shortcuts keep working when the address changes, needs a key on every request, takes playback commands only, and sends nothing back.
-
-- 一键添加 Siri 快捷指令：在「设置 › 语音」里点“在手机上查看”，用 iPhone 扫码，先添加并点一下“连接这台电视”，再在想要的快捷指令旁点“添加”：已有 iCloud 链接的直接打开“快捷指令”添加，其余的会下载签名文件，在 iPhone 的“下载”里打开即可添加，不用再手动新建、粘贴地址。万能的“播放器”和固定的几句可以只加一种，也可以都加。每个快捷指令加好后点一次“试一下”并允许访问文件，HomePod 上才能用。 / Siri shortcuts added with a tap: under Settings › Voice, choose Show on phone and scan the code with an iPhone, add and tap Connect this TV, then tap Add beside each shortcut wanted: one with an iCloud link opens straight in Shortcuts, and the rest download a signed file to open from Downloads on the iPhone, with no building shortcuts or pasting addresses by hand. Add the general "Bemplayer" one, the fixed phrases, or both. Tap Test once on each and allow file access, so Siri on a HomePod can run it.
-- 播放时可以调整画面比例：播放栏新增“画面比例”按钮，可选自动、16:9、4:3、21:9、拉伸铺满和裁切铺满。视频文件标错比例、画面被压扁或拉高时可以手动改正。选择会一直保留到退出播放，同一部剧的下一集也沿用。 / The picture's aspect ratio can be changed while watching: a new Aspect ratio button on the player bar offers Auto, 16:9, 4:3, 21:9, Stretch to fill and Zoom to fill, for a file that says the wrong shape and comes out squashed or stretched tall. The choice stays until the player is left, so the next episode of a series keeps it.
-- 单个服务器可以不走代理：设置了 HTTP 代理后，「设置 › 服务器」里每个服务器旁会出现“不走代理”按钮。打开后这个服务器的所有线路都直接连接，包括海报和视频，视频跳转到其他地址下载时也一样。其他服务器仍然走代理。 / A server can skip the proxy: with an HTTP proxy set, each server under Settings › Servers has a Skip proxy button. Turned on, every address of that server connects directly, posters and video included, even when the video is handed off to another address to download from. Other servers still go through the proxy.
+- 打开影片更快：收到影片信息就立即显示，不再等“相关推荐”加载完；看过的剧集会同时请求剧集信息和分集列表。 / Titles open sooner: the screen shows as soon as the title itself has loaded instead of waiting for its recommendations, and a series seen before asks for its details and episodes together.
+- 退出播放更顺畅：按返回立即退出，不再等服务器回应；详情页保持原样，只更新观看位置，不再重新加载整页；刚停下的影片会立即排到“继续观看”最前面。开始播放和切换下一集也不再等服务器确认。 / Leaving the player is smoother: Back leaves at once instead of waiting on the server, the title's screen stays as it was with only the new position updated, and what was just stopped moves to the front of Continue watching straight away. Starting to play and moving to the next episode no longer wait for the server either.
+- 首页先显示“继续观看”和“下一集”，其余各行到一行显示一行，不再等最慢的一行；媒体库的“推荐”也一样。电视上保存和读取长列表也更快。 / Home shows Continue watching and Next up first, then each other row as it arrives, instead of waiting for the slowest; a library's Recommended tab does the same. Long lists are also saved and read faster on a TV.
+- “已看”和“收藏”按下立即生效，服务器拒绝时会恢复原状。 / Watched and Favourite respond the moment they are pressed, and go back if the server refuses.
+- 返回时，已加载过的海报直接显示，不再先闪过占位文字。 / Posters already loaded show at once on the way back, without flashing their placeholder first.
+- 有多条线路的服务器，在电视上当前线路连不上时 8 秒后就换下一条，之前要等 30 秒。 / On a TV, a server with several addresses moves on from one that cannot be connected to after 8 seconds instead of 30.
 
 ### 修复 / Fixed
 
-- 搜索时不再出现一排 401 和 403 错误：之前搜索用的连接和平时浏览的不完全一样，有的服务器因此拒绝；登录过期时也不会重新登录。现在搜索和浏览用同一身份，登录过期会自动重新登录后继续搜索。 / Searching no longer shows a row of 401 and 403 errors from servers that otherwise work: the search reached each server differently from browsing, which some servers refused, and an expired sign-in was never renewed. A search now reaches each server the same way browsing does, and signs in again when a sign-in has expired.
-- 开发版检查更新不再报 403：之前要先查询 GitHub 的接口，同一网络每小时只能查 60 次，用完就会被拒绝。现在改为读取 GitHub 的发布列表页面，和正式版一样不受这个限制。 / Checking for updates on the dev channel no longer fails with 403: it used to ask GitHub's API first, which allows 60 checks an hour per network and then refuses. It now reads GitHub's releases feed instead, which, like the stable channel, has no such limit.
-- iPhone 和 Mac 查找 bemplayer.local 时不会再让它掉线：苹果设备会同时通过 IPv6 询问，电视之前回复失败后整个广播就停了。现在改用 IPv4 组播回复，查找名字也不再要等好几秒。手机页面上的“添加”直接用电视的 IP 下载，点了就有反应。 / Looking up bemplayer.local from an iPhone or Mac no longer knocks it offline: Apple devices also ask over IPv6, the TV's reply to that failed, and the whole announcement stopped. It now answers over IPv4 multicast, and the name no longer takes seconds to find. Add on the phone page downloads from the TV's IP, so it responds at once.
-- bemplayer.local 不再在几秒后消失：在 Shield 上，名字广播出去后有时很快被撤回，之后就一直找不到。现在应用每 20 秒检查一次，发现广播停了就重新广播，并把原因写进运行日志。 / bemplayer.local no longer disappears seconds after the app opens: on a Shield the name sometimes went out and was withdrawn, and stayed gone. The app now checks every 20 seconds, announces it again if it has stopped, and writes why to the logs.
-- 语音控制现在会在家庭网络上正确出现为 bemplayer.local：之前只能用 IP 地址连接，因为名字可能广播到了电视内部的网络上。电视现在使用正在连接的 Wi-Fi 或有线网络；如果还是无法广播，运行日志会写明原因。手机配对显示的地址也用同样的方式选择。 / Voice control now appears on the home network as bemplayer.local: before, only the IP address worked, because the name could be announced on one of the television's internal networks. The television now uses the Wi-Fi or wired network it is actually on, and if the name still cannot be announced, the logs say why. Phone pairing picks its address the same way.
-- 按返回键会回到刚才离开的那张卡片，而不是回到屏幕顶部：媒体库、剧集列表、演员、搜索和首页都一样。从媒体库进入影片再返回，媒体库保持原样，不会重新加载，也不会回到第一页。 / Back now lands on the card it left from instead of the top of the screen, in the library, episode lists, cast, search and home. Coming back to the library from a title finds it as it was left, without loading it again or returning to the first page.
-- 媒体库底部的“加载更多”在加载时不再丢失焦点：之前下一次按键会从侧边栏重新开始。加载完成后焦点会移到第一张新海报上。 / Load more at the end of the library no longer loses focus while it loads, which made the next press start over from the sidebar. Once the page is in, focus moves to the first new poster.
+- 电视上能显示图形字幕了（PGS、DVD、DVB，常见于蓝光原盘和“特效字幕”）：之前这类字幕要靠服务器烧进画面，服务器直接播放文件时就完全不显示。现在由播放器自己画在画面上，位置和原盘一致，换画面比例时也跟着画面走。 / Picture subtitles now show on a TV (PGS, DVD and DVB, common on Blu-ray rips and styled "effects" subtitles): they used to rely on the server burning them into the picture, so when a server played the file as it is they never appeared. The player now draws them itself, where the disc put them, and they follow the picture when the aspect ratio changes.
+- 用遥控器移到输入框上不再自动弹出电视键盘：移过去只是选中，按 OK 才开始输入；输入完按“完成”或移开即可收起键盘。 / Moving onto a text field with the remote no longer brings up the TV keyboard: landing on it only selects it, and pressing OK starts typing. Done on the keyboard, or moving away, puts the keyboard away again.
+- 在“媒体库”标签下切换到另一个媒体库时不再是一片空白：之前要再点一次“媒体库”才会显示内容。现在新的媒体库从“推荐”打开，没有推荐时直接显示全部内容。加载中途切换媒体库或排序，也不会再混入上一个的内容。 / Switching to another library from the Library tab no longer shows an empty screen that needed the Library tab pressed again. The new library opens on Recommended, or on everything in it when there is nothing to recommend, and switching library or sort while a page loads no longer mixes in the previous one.
+- 浏览媒体库时会自动加载更多：快到底部时下一页就开始加载，不用再按“加载更多”。按钮仍然保留，加载失败时可以按它重试。 / The library loads more by itself: the next page starts loading as the end comes near, with no need to press Load more. The button stays, and retries a page that failed.
+- 切换过服务器后，播放记录不再卡住：之前一条发不出去的旧记录可能会挡住之后的所有记录，看到的位置就没有保存到服务器。 / Playback reports no longer get stuck after switching servers: one old report that could not be sent used to hold up every report behind it, so the place reached was never saved to the server.
 
 以前每个版本改了什么，见 [更新日志](CHANGELOG.md)。
 
 ## 校验下载的文件
 
 ```
-49f0899cb900fa636c85597adc1f240a766919977785e6b4b7bc614d4c3ba1b3  bemplayer-0.6.36-universal.apk
+4c14f67d8986a6f3c0463ff6546bee900f783bb2d8df0f44d1ddf0185cd51c79  bemplayer-0.6.39-universal.apk
 ```
 
-用 `sha256sum bemplayer-0.6.36-universal.apk` 校验其中一个。
+用 `sha256sum bemplayer-0.6.39-universal.apk` 校验其中一个。
 
 ## 反馈问题
 
@@ -120,6 +119,6 @@ Bemplayer 会自行检查新版本，不用电脑也能安装。进入设置，�
 
 这个仓库只发布构建产物。它存放各个发行版、这个页面，以及 `update.json`，也就是应用用来发现新
 版本的那个文件。源代码放在另一个私有仓库里，每次发布都会记录它构建自哪个提交：
-`99da26a`。
+`12ad9e0`。
 
-版本 0.6.36 是第 636 号构建。
+版本 0.6.39 是第 639 号构建。

@@ -11,6 +11,25 @@ own section.
 
 ## [Unreleased]
 
+## [0.6.39] - 2026-12-24
+
+### 改进 / Improved
+
+- 打开影片更快：收到影片信息就立即显示，不再等“相关推荐”加载完；看过的剧集会同时请求剧集信息和分集列表。 / Titles open sooner: the screen shows as soon as the title itself has loaded instead of waiting for its recommendations, and a series seen before asks for its details and episodes together.
+- 退出播放更顺畅：按返回立即退出，不再等服务器回应；详情页保持原样，只更新观看位置，不再重新加载整页；刚停下的影片会立即排到“继续观看”最前面。开始播放和切换下一集也不再等服务器确认。 / Leaving the player is smoother: Back leaves at once instead of waiting on the server, the title's screen stays as it was with only the new position updated, and what was just stopped moves to the front of Continue watching straight away. Starting to play and moving to the next episode no longer wait for the server either.
+- 首页先显示“继续观看”和“下一集”，其余各行到一行显示一行，不再等最慢的一行；媒体库的“推荐”也一样。电视上保存和读取长列表也更快。 / Home shows Continue watching and Next up first, then each other row as it arrives, instead of waiting for the slowest; a library's Recommended tab does the same. Long lists are also saved and read faster on a TV.
+- “已看”和“收藏”按下立即生效，服务器拒绝时会恢复原状。 / Watched and Favourite respond the moment they are pressed, and go back if the server refuses.
+- 返回时，已加载过的海报直接显示，不再先闪过占位文字。 / Posters already loaded show at once on the way back, without flashing their placeholder first.
+- 有多条线路的服务器，在电视上当前线路连不上时 8 秒后就换下一条，之前要等 30 秒。 / On a TV, a server with several addresses moves on from one that cannot be connected to after 8 seconds instead of 30.
+
+### 修复 / Fixed
+
+- 电视上能显示图形字幕了（PGS、DVD、DVB，常见于蓝光原盘和“特效字幕”）：之前这类字幕要靠服务器烧进画面，服务器直接播放文件时就完全不显示。现在由播放器自己画在画面上，位置和原盘一致，换画面比例时也跟着画面走。 / Picture subtitles now show on a TV (PGS, DVD and DVB, common on Blu-ray rips and styled "effects" subtitles): they used to rely on the server burning them into the picture, so when a server played the file as it is they never appeared. The player now draws them itself, where the disc put them, and they follow the picture when the aspect ratio changes.
+- 用遥控器移到输入框上不再自动弹出电视键盘：移过去只是选中，按 OK 才开始输入；输入完按“完成”或移开即可收起键盘。 / Moving onto a text field with the remote no longer brings up the TV keyboard: landing on it only selects it, and pressing OK starts typing. Done on the keyboard, or moving away, puts the keyboard away again.
+- 在“媒体库”标签下切换到另一个媒体库时不再是一片空白：之前要再点一次“媒体库”才会显示内容。现在新的媒体库从“推荐”打开，没有推荐时直接显示全部内容。加载中途切换媒体库或排序，也不会再混入上一个的内容。 / Switching to another library from the Library tab no longer shows an empty screen that needed the Library tab pressed again. The new library opens on Recommended, or on everything in it when there is nothing to recommend, and switching library or sort while a page loads no longer mixes in the previous one.
+- 浏览媒体库时会自动加载更多：快到底部时下一页就开始加载，不用再按“加载更多”。按钮仍然保留，加载失败时可以按它重试。 / The library loads more by itself: the next page starts loading as the end comes near, with no need to press Load more. The button stays, and retries a page that failed.
+- 切换过服务器后，播放记录不再卡住：之前一条发不出去的旧记录可能会挡住之后的所有记录，看到的位置就没有保存到服务器。 / Playback reports no longer get stuck after switching servers: one old report that could not be sent used to hold up every report behind it, so the place reached was never saved to the server.
+
 ## [0.6.36] - 2026-12-05
 
 ### 新增 / Added
